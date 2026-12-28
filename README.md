@@ -258,3 +258,9 @@ This project is developed for academic and educational purposes.
 ---
 
 ### ⭐ If you find this project interesting, consider giving the repository a star!
+
+## 📸 Application Screenshot
+
+### Dashboard
+
+![Village Clinic Digitizer Dashboard](screenshots/dashboard.png)
