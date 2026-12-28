@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Patient Details - Village Clinic Digitizer
+    </title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            Village Clinic Digitizer
+        </div>
+
+
+
+        <nav>
+            <a href="index.html#dashboard">Dashboard</a>
+            <a href="index.html#patients">Patients</a>
+            <a href="index.html#visits">Visits</a>
+            <button type="button" id="logoutBtn" class="secondary-btn">
+                Logout
+            </button>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+                <span data-theme-icon>🌙</span>
+                <span data-theme-label>Dark mode</span>
+            </button>
+        </nav>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="patient-details-page">
+
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="tagline">
+                    PATIENT RECORD
+                </p>
+
+                <h1>
+                    Patient Details
+                </h1>
+
+            </div>
+
+
+            <div class="page-header-actions">
+
+                <button class="secondary-btn" onclick="editCurrentPatient()">
+                    Edit Patient
+                </button>
+
+                <button class="secondary-btn" onclick="goBack()">
+                    ← Back to Patients
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Loading -->
+
+        <div id="loading" class="empty-state">
+
+            <h3>
+                Loading patient information...
+            </h3>
+
+        </div>
+
+
+
+        <!-- Patient Content -->
+
+        <section id="patientContent" class="hidden">
+
+
+            <!-- Patient Profile -->
+
+            <div class="patient-profile-card">
+
+
+                <div class="profile-header">
+
+                    <div>
+
+                        <span>
+                            Patient ID
+                        </span>
+
+                        <h2 id="patientId">
+                            -
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Patient Information -->
+
+                <div class="patient-info-grid">
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong id="patientName">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Age
+                        </span>
+
+                        <strong id="patientAge">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Gender
+                        </span>
+
+                        <strong id="patientGender">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong id="patientPhone">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Blood Group
+                        </span>
+
+                        <strong id="patientBloodGroup">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Emergency Contact
+                        </span>
+
+                        <strong id="patientEmergency">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item full-width">
+
+                        <span>
+                            Address
+                        </span>
+
+                        <strong id="patientAddress">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 VISIT SECTION
+            ========================== -->
+
+            <section class="visit-section">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Visit History
+                        </h2>
+
+                        <p>
+                            Previous clinic visits
+                            will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <button id="recordVisitBtn" onclick="recordVisit()">
+                        + Record Visit
+                    </button>
+
+                </div>
+
+
+
+                <!-- =========================
+                     VISIT FORM
+                ========================== -->
+
+                <div id="visitFormSection" class="hidden">
+
+                    <h3 id="visitFormTitle">Record New Visit</h3>
+
+
+                    <form id="visitForm">
+
+
+                        <div class="form-group">
+
+                            <label for="visitDate">
+                                Visit Date
+                            </label>
+
+                            <input type="date" id="visitDate" required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="symptoms">
+                                Symptoms
+                            </label>
+
+                            <textarea id="symptoms" placeholder="Enter patient symptoms"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="bloodPressure">
+                                Blood Pressure
+                            </label>
+
+                            <input type="text" id="bloodPressure" placeholder="Example: 120/80">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="temperature">
+                                Temperature (°F)
+                            </label>
+
+                            <input type="number" id="temperature" step="0.1" min="0" max="115"
+                                placeholder="Example: 98.6">
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="weight">
+                                Weight (kg)
+                            </label>
+
+                            <input type="number" id="weight" step="0.1" min="0" placeholder="Example: 65">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="diagnosis">
+                                Diagnosis
+                            </label>
+
+                            <textarea id="diagnosis" placeholder="Enter diagnosis"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="doctorNotes">
+                                Doctor Notes
+                            </label>
+
+                            <textarea id="doctorNotes" placeholder="Enter doctor's notes"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="prescription">
+                                Prescription
+                            </label>
+
+                            <textarea id="prescription" placeholder="Enter medicines and dosage"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="followUpDate">
+                                Follow-up Date
+                            </label>
+
+                            <input type="date" id="followUpDate">
+
+                        </div>
+
+
+                        <div id="visitFormMessage"></div>
+
+
+                        <button type="submit">
+                            Save Visit
+                        </button>
+
+
+                        <button type="button" onclick="closeVisitForm()">
+                            Cancel
+                        </button>
+
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- =========================
+                     VISIT HISTORY
+                ========================== -->
+
+                <div id="visitHistory" class="empty-state">
+
+                    <h3>
+                        Loading Visit Records...
+                    </h3>
+
+                    <p>
+                        Please wait while visit
+                        history is loaded.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Village Clinic Digitizer
+        </p>
+
+        <p>
+            Offline-First Digital OPD System
+        </p>
+
+    </footer>
+
+  <script src="./js/theme-toggle.js"></script>
+<script src="./js/offline-db.js"></script>
+<script src="./js/offline-sync.js"></script>
+<script src="./js/patient-details.js"></script>
+
+</body>
+
+</html>

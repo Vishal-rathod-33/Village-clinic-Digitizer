@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Digitization - Village Clinic Digitizer</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Village Clinic Digitizer</div>
+        <nav>
+            <a href="index.html#dashboard">Dashboard</a>
+            <a href="index.html#patients">Patients</a>
+            <a href="index.html#visits">Visits</a>
+            <a href="ocr.html">OCR Digitization</a>
+            <button type="button" id="logoutBtn" class="secondary-btn">
+                Logout
+            </button>
+            <button type="button" class="theme-toggle" data-theme-toggle>
+                <span data-theme-icon>🌙</span>
+                <span data-theme-label>Dark mode</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="ocr-page">
+
+        <section class="ocr-heading">
+            <p class="tagline">PAPER RECORD DIGITIZATION</p>
+            <h1>OCR Patient Record Scanner</h1>
+            <p>Upload a paper patient record image or scanned PDF.
+                Extract its information and verify it before registration.</p>
+        </section>
+
+        <section class="ocr-card">
+
+            <h2>1. Upload Patient Document</h2>
+
+            <label for="ocrFile">Select image or PDF</label>
+
+            <input type="file" id="ocrFile" accept="image/jpeg,image/png,image/webp,application/pdf">
+
+            <p class="ocr-hint">
+                Supported: JPG, PNG, WEBP and scanned PDF. Maximum 10 MB.
+            </p>
+
+            <div id="ocrPreview" class="ocr-preview hidden">
+                <img id="ocrImagePreview" alt="Uploaded document preview">
+                <canvas id="ocrPdfPreview" class="hidden"></canvas>
+            </div>
+
+            <button type="button" id="startOcrBtn" disabled>
+                Start Text Recognition
+            </button>
+
+            <div id="ocrProgressArea" class="hidden">
+                <p id="ocrStatus">Preparing OCR...</p>
+                <progress id="ocrProgress" value="0" max="100"></progress>
+            </div>
+
+            <p id="ocrMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <section class="ocr-card">
+
+            <h2>2. Recognized Text</h2>
+
+            <textarea id="ocrRawText" rows="10" placeholder="Recognized text will appear here..."></textarea>
+
+            <button type="button" id="extractFieldsBtn" disabled>
+                Extract Patient Fields
+            </button>
+
+        </section>
+
+        <section class="ocr-card">
+
+            <h2>3. Verify Patient Information</h2>
+
+            <p class="ocr-hint">
+                OCR may make mistakes. Check and correct every field before continuing.
+            </p>
+
+            <div class="ocr-form-grid">
+
+                <div>
+                    <label for="ocrName">Full Name</label>
+                    <input id="ocrName" type="text" maxlength="50">
+                </div>
+
+                <div>
+                    <label for="ocrAge">Age</label>
+                    <input id="ocrAge" type="number" min="0" max="120">
+                </div>
+
+                <div>
+                    <label for="ocrGender">Gender</label>
+                    <select id="ocrGender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <!-- Visit Information -->
+                <div class="form-section">
+                    <h3>Visit Information</h3>
+                    <p>Review the visit details extracted from the document.</p>
+
+                    <div class="form-group">
+                        <label for="ocrVisitDate">Visit Date</label>
+                        <input type="date" id="ocrVisitDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrSymptoms">Symptoms</label>
+                        <textarea id="ocrSymptoms" rows="2" placeholder="Enter patient symptoms"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrBloodPressure">Blood Pressure</label>
+                        <input type="text" id="ocrBloodPressure" placeholder="Example: 120/80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrTemperature">Temperature (°F)</label>
+                        <input type="number" step="0.1" id="ocrTemperature" min="0" max="115"
+                            placeholder="Example: 98.6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrWeight">Weight (kg)</label>
+                        <input type="number" step="any" id="ocrWeight" placeholder="Example: 65">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrDiagnosis">Diagnosis</label>
+                        <textarea id="ocrDiagnosis" rows="2" placeholder="Enter diagnosis"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrDoctorNotes">Doctor Notes</label>
+                        <textarea id="ocrDoctorNotes" rows="2" placeholder="Enter doctor's notes"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrPrescription">Prescription</label>
+                        <textarea id="ocrPrescription" rows="3" placeholder="Enter prescribed medicines"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ocrFollowUpDate">Follow-up Date</label>
+                        <input type="date" id="ocrFollowUpDate">
+                    </div>
+                </div>
+                <div>
+                    <label for="ocrPhone">Phone</label>
+                    <input id="ocrPhone" type="tel" maxlength="10">
+                </div>
+
+                <div>
+                    <label for="ocrBloodGroup">Blood Group</label>
+                    <select id="ocrBloodGroup">
+                        <option value="">Select</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ocrEmergencyContact">Emergency Contact</label>
+                    <input id="ocrEmergencyContact" type="tel" maxlength="10">
+                </div>
+
+                <div class="ocr-full-width">
+                    <label for="ocrAddress">Address</label>
+                    <textarea id="ocrAddress" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <button type="button" id="useOcrDataBtn" disabled>
+                Continue to Patient Registration
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="./js/theme-toggle.js"></script>
+
+    <!-- OCR libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script src="./js/ocr.js"></script>
+
+</body>
+
+</html>

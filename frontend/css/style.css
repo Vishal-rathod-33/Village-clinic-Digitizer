@@ -1,0 +1,2176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 70px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #166534;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #374151;
+    font-size: 15px;
+}
+
+.navbar nav a:hover {
+    color: #166534;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    background: #166534;
+    color: white;
+    padding: 90px 7%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tagline {
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    background: #166534;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.hero button {
+    background: white;
+    color: #166534;
+}
+
+.secondary-btn {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.dashboard-section,
+.content-section {
+    padding: 60px 7%;
+}
+
+.dashboard-section h2,
+.content-section h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-header p {
+    color: #6b7280;
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.patient-search {
+    margin: 20px 0;
+}
+
+.patient-search input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    outline: none;
+}
+
+.patient-search input:focus {
+    border-color: #166534;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-container {
+    background: white;
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background: #f9fafb;
+    font-size: 14px;
+}
+
+td {
+    font-size: 14px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-section {
+    padding: 60px 7%;
+}
+
+.form-container {
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.form-header button {
+    background: transparent;
+    color: #374151;
+    font-size: 24px;
+    padding: 5px 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-family: inherit;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #166534;
+}
+
+.form-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#formMessage {
+    margin-top: 15px;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.empty-state p {
+    margin-top: 10px;
+    color: #6b7280;
+}
+
+
+/* =========================
+   UTILITY
+========================= */
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #111827;
+    color: #d1d5db;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .dashboard-section,
+    .content-section,
+    .form-section {
+        padding: 40px 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+/* =========================
+   PATIENT DETAILS PAGE
+========================= */
+
+.patient-details-page {
+    min-height: 80vh;
+    padding: 60px 7%;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    margin-top: 5px;
+}
+
+
+/* =========================
+   PATIENT PROFILE
+========================= */
+
+.patient-profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+
+.profile-header {
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.profile-header span {
+    display: block;
+    margin-bottom: 7px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+
+.profile-header h2 {
+    color: #166534;
+    font-size: 24px;
+}
+
+
+/* =========================
+   PATIENT INFORMATION
+========================= */
+
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+
+.info-item {
+    padding: 18px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+}
+
+
+.info-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+
+.info-item strong {
+    display: block;
+    font-size: 15px;
+    color: #1f2937;
+}
+
+
+.info-item.full-width {
+    grid-column: span 2;
+}
+
+
+/* =========================
+   VISIT SECTION
+========================= */
+
+.visit-section {
+    margin-top: 40px;
+}
+
+
+.visit-section .section-header {
+    margin-bottom: 20px;
+}
+
+
+.visit-section .section-header p {
+    margin-top: 5px;
+}
+
+
+/* =========================
+   VIEW BUTTON
+========================= */
+
+.view-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   PATIENT DETAILS RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .patient-details-page {
+        padding: 40px 20px;
+    }
+
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .patient-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .info-item.full-width {
+        grid-column: span 1;
+    }
+
+}
+/* =========================
+   VISIT HISTORY
+========================= */
+
+.visit-history {
+    margin-top: 25px;
+}
+
+.visit-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.visit-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.visit-card-header h3 {
+    margin: 0;
+    color: #166534;
+}
+
+.visit-card-header span {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.visit-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.visit-details > div {
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+}
+
+.visit-details strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.visit-details p {
+    margin: 0;
+    color: #1f2937;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   VISIT FORM
+========================= */
+
+#visitFormSection {
+    background: #ffffff;
+    margin-top: 25px;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+#visitFormSection h3 {
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+#visitForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+#visitForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#visitForm .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#visitFormMessage {
+    grid-column: span 2;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#visitForm button {
+    margin-top: 5px;
+}
+
+
+/* =========================
+   VISIT FORM BUTTONS
+========================= */
+
+#visitForm button[type="button"] {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+
+/* =========================
+   VISIT RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .visit-details {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #visitForm {
+        grid-template-columns: 1fr;
+    }
+
+    #visitFormMessage {
+        grid-column: span 1;
+    }
+
+}
+/* =========================
+   VISIT ACTION BUTTONS
+========================= */
+
+.visit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.edit-visit-btn,
+.delete-visit-btn {
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-visit-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.delete-visit-btn {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.edit-visit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-visit-btn:hover {
+    background: #b91c1c;
+}
+
+/* =========================
+   VISIT ACTION RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+    .visit-actions {
+        justify-content: stretch;
+    }
+
+    .edit-visit-btn,
+    .delete-visit-btn {
+        flex: 1;
+    }
+}
+/* =========================
+   EDIT PATIENT BUTTON
+========================= */
+
+.edit-patient-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 7px 12px;
+    margin-left: 5px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-patient-btn:hover {
+    background: #1d4ed8;
+}
+/* =========================
+   DELETE PATIENT BUTTON
+========================= */
+
+.delete-patient-btn {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 7px 12px;
+    margin-left: 5px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-patient-btn:hover {
+    background: #b91c1c;
+}
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+.forgot-password-link {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.forgot-password-link a,
+.recovery-back a {
+    color: #166534;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password-link a:hover,
+.recovery-back a:hover {
+    text-decoration: underline;
+}
+
+/* Center the recovery card */
+.login-wrapper {
+    min-height: calc(100vh - 194px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Recovery card */
+.recovery-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    align-self: auto;
+}
+
+.recovery-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.recovery-card .tagline {
+    color: #166534;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.recovery-card h1 {
+    margin: 0 0 10px;
+    color: #166534;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.recovery-card .subtitle {
+    margin-bottom: 25px;
+    color: #6b7280;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Forms and fields */
+.recovery-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.recovery-card .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.recovery-card input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.recovery-card input:focus {
+    border-color: #166534;
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+}
+
+.recovery-card button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.recovery-card button:hover {
+    opacity: 1;
+    background: #14532d;
+}
+
+.recovery-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.recovery-card .recovery-secondary {
+    background: #e5e7eb;
+    color: #1f2937;
+    margin-top: 12px;
+}
+
+.recovery-card .recovery-secondary:hover {
+    background: #d1d5db;
+}
+
+#otp {
+    letter-spacing: 6px;
+    font-size: 20px;
+    text-align: center;
+}
+
+#otpHelp {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Status messages */
+.recovery-message {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.recovery-message:empty {
+    display: none;
+}
+
+.recovery-message.error {
+    color: #b91c1c;
+}
+
+.recovery-message.success {
+    color: #166534;
+}
+
+/* Back to login */
+.recovery-back {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Hidden form steps */
+.hidden {
+    display: none !important;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .login-wrapper {
+        min-height: calc(100vh - 180px);
+        padding: 25px 16px;
+    }
+
+    .recovery-card {
+        max-width: 100%;
+        padding: 28px 22px;
+    }
+
+    .recovery-card h1 {
+        font-size: 25px;
+    }
+}
+
+
+
+
+/* ui design  */
+
+
+/* =========================================
+   VILLAGE CLINIC DIGITIZER - UI ENHANCEMENT
+   Safe CSS-only overrides
+========================================= */
+
+:root {
+    color-scheme: light;
+    --vcd-primary: #16845b;
+    --vcd-primary-hover: #116b49;
+    --vcd-primary-soft: #e8f6ee;
+    --vcd-page: #f4f8f6;
+    --vcd-surface: #ffffff;
+    --vcd-text: #182b23;
+    --vcd-muted: #66776e;
+    --vcd-border: #dce8e1;
+    --vcd-input: #ffffff;
+    --vcd-shadow: 0 8px 26px rgba(24, 60, 42, 0.06);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--vcd-page);
+    color: var(--vcd-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar {
+    background: var(--vcd-surface);
+    border-bottom: 1px solid var(--vcd-border);
+    box-shadow: 0 2px 12px rgba(20, 50, 35, 0.035);
+}
+
+.logo,
+.navbar nav a:hover {
+    color: var(--vcd-primary);
+}
+
+.navbar nav a {
+    transition: color 0.2s ease;
+}
+
+.hero {
+    background: linear-gradient(135deg, #126b49 0%, #16845b 60%, #26a477 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+button {
+    background: var(--vcd-primary);
+    border-radius: 9px;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    opacity: 1;
+    background: var(--vcd-primary-hover);
+    box-shadow: 0 4px 12px rgba(22, 132, 91, 0.16);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.hero button {
+    background: #ffffff;
+    color: #126b49;
+}
+
+.hero button:hover {
+    background: #edf8f1;
+}
+
+.dashboard-section h2,
+.content-section h2,
+.form-container h2,
+.visit-section h2 {
+    letter-spacing: -0.4px;
+}
+
+.dashboard-cards {
+    gap: 22px;
+}
+
+.card,
+.form-container,
+.table-container,
+.empty-state,
+.patient-profile-card,
+.visit-card,
+#visitFormSection,
+.recovery-card {
+    background: var(--vcd-surface);
+    border: 1px solid var(--vcd-border);
+    border-radius: 14px;
+    box-shadow: var(--vcd-shadow);
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover,
+.visit-card:hover {
+    box-shadow: 0 12px 30px rgba(24, 60, 42, 0.09);
+}
+
+.card h3,
+.section-header p,
+.empty-state p {
+    color: var(--vcd-muted);
+}
+
+.card p {
+    color: var(--vcd-primary);
+}
+
+.patient-search input,
+.form-group input,
+.form-group select,
+.form-group textarea,
+.recovery-card input {
+    background: var(--vcd-input);
+    color: var(--vcd-text);
+    border: 1px solid var(--vcd-border);
+    border-radius: 9px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.patient-search input:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.recovery-card input:focus {
+    border-color: var(--vcd-primary);
+    box-shadow: 0 0 0 3px rgba(22, 132, 91, 0.12);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    background: var(--vcd-surface);
+}
+
+th,
+td {
+    border-bottom-color: var(--vcd-border);
+}
+
+th {
+    background: var(--vcd-primary-soft);
+    color: var(--vcd-text);
+    font-weight: 700;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background: var(--vcd-primary-soft);
+}
+
+.form-container,
+.patient-profile-card,
+#visitFormSection {
+    padding: 32px;
+}
+
+.form-group label {
+    color: var(--vcd-text);
+}
+
+.secondary-btn,
+#visitForm button[type="button"],
+.recovery-card .recovery-secondary {
+    background: #e8efeb;
+    color: #253a30;
+}
+
+.secondary-btn:hover,
+#visitForm button[type="button"]:hover,
+.recovery-card .recovery-secondary:hover {
+    background: #dbe7e0;
+}
+
+.info-item,
+.visit-details > div {
+    background: var(--vcd-page);
+    border-color: var(--vcd-border);
+}
+
+.info-item strong,
+.visit-details p {
+    color: var(--vcd-text);
+}
+
+.profile-header h2,
+.visit-card-header h3,
+.recovery-card h1,
+.recovery-card .tagline {
+    color: var(--vcd-primary);
+}
+
+.edit-patient-btn,
+.edit-visit-btn {
+    background: #2563eb;
+}
+
+.delete-patient-btn,
+.delete-visit-btn {
+    background: #dc2626;
+}
+
+footer {
+    background: #123d2c;
+    color: #e3f1e9;
+}
+
+/* Accessible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(22, 132, 91, 0.35);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   DARK THEME PREPARATION
+   Activated later using data-theme="dark"
+========================================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --vcd-primary: #55d6a0;
+    --vcd-primary-hover: #39bd86;
+    --vcd-primary-soft: #203d31;
+    --vcd-page: #101a16;
+    --vcd-surface: #192720;
+    --vcd-text: #e5f0e9;
+    --vcd-muted: #a6b9ad;
+    --vcd-border: #30453a;
+    --vcd-input: #142019;
+    --vcd-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="dark"] .navbar {
+    background: var(--vcd-surface);
+}
+
+html[data-theme="dark"] .navbar nav a {
+    color: var(--vcd-text);
+}
+
+html[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #153f2e, #176c4b);
+}
+
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .profile-header h2,
+html[data-theme="dark"] .visit-card-header h3,
+html[data-theme="dark"] .recovery-card h1,
+html[data-theme="dark"] .recovery-card .tagline {
+    color: var(--vcd-primary);
+}
+
+html[data-theme="dark"] th {
+    background: var(--vcd-primary-soft);
+}
+
+html[data-theme="dark"] tbody tr:hover {
+    background: var(--vcd-primary-soft);
+}
+
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] #visitForm button[type="button"],
+html[data-theme="dark"] .recovery-card .recovery-secondary {
+    background: #30443a;
+    color: var(--vcd-text);
+}
+
+html[data-theme="dark"] footer {
+    background: #0b120e;
+}
+
+html[data-theme="dark"] .hero button {
+    background: #e5f5eb;
+    color: #155b3d;
+}
+
+/* Responsive refinements */
+@media (max-width: 600px) {
+    .form-container,
+    .patient-profile-card,
+    #visitFormSection,
+    .recovery-card {
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .patient-details-page {
+        padding: 32px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== Theme toggle ===== */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 100px;
+    padding: 9px 13px;
+    margin-left: 12px;
+    border: 1px solid var(--vcd-border);
+    border-radius: 10px;
+    background: var(--vcd-primary-soft);
+    color: var(--vcd-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.theme-toggle:hover {
+    background: var(--vcd-primary-soft);
+    box-shadow: none;
+    opacity: 0.85;
+}
+
+.navbar nav {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+html[data-theme="dark"] .logo {
+    color: var(--vcd-primary);
+}
+
+html[data-theme="dark"] .login-card {
+    background: var(--vcd-surface);
+    color: var(--vcd-text);
+    border-color: var(--vcd-border);
+}
+
+html[data-theme="dark"] .login-card h1 {
+    color: var(--vcd-primary);
+}
+
+html[data-theme="dark"] .login-card .subtitle,
+html[data-theme="dark"] .recovery-card .subtitle,
+html[data-theme="dark"] .recovery-card .form-group label {
+    color: var(--vcd-muted);
+}
+
+html[data-theme="dark"] .forgot-password-link a,
+html[data-theme="dark"] .recovery-back a {
+    color: var(--vcd-primary);
+}
+
+html[data-theme="dark"] #otpHelp {
+    color: var(--vcd-muted);
+}
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        margin-left: 0;
+        min-width: auto;
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   DASHBOARD REDESIGN - STEP 2
+   UI ONLY - KEEP EXISTING HTML IDs
+========================================= */
+
+/* Dashboard section spacing */
+.dashboard-section,
+.content-section {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.dashboard-section h2,
+.content-section h2 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 26px;
+    color: var(--vcd-text);
+}
+
+/* Statistics cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dashboard-cards .card {
+    min-height: 130px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--vcd-border);
+    border-top: 4px solid var(--vcd-primary);
+    background: var(--vcd-surface);
+    box-shadow: var(--vcd-shadow);
+}
+
+.dashboard-cards .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--vcd-muted);
+}
+
+.dashboard-cards .card p {
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--vcd-primary);
+}
+
+/* Patient section */
+#patients {
+    padding-top: 35px;
+}
+
+#patients .section-header {
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+#patients .section-header h2 {
+    margin-bottom: 5px;
+}
+
+#patients .section-header p {
+    color: var(--vcd-muted);
+    font-size: 14px;
+}
+
+/* Search input */
+.patient-search {
+    margin: 22px 0;
+}
+
+.patient-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 16px;
+    font-size: 14px;
+    border-radius: 11px;
+    background: var(--vcd-input);
+    color: var(--vcd-text);
+    border: 1px solid var(--vcd-border);
+}
+
+.patient-search input::placeholder {
+    color: var(--vcd-muted);
+}
+
+/* Patient table */
+.table-container {
+    border-radius: 14px;
+    overflow-x: auto;
+    background: var(--vcd-surface);
+    box-shadow: var(--vcd-shadow);
+}
+
+table {
+    min-width: 700px;
+}
+
+th,
+td {
+    padding: 17px 16px;
+    font-size: 13px;
+}
+
+th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--vcd-primary-soft);
+}
+
+/* Smooth hover effects */
+.dashboard-cards .card {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.dashboard-cards .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(22, 100, 65, 0.10);
+}
+
+/* Dark theme */
+html[data-theme="dark"] .dashboard-cards .card {
+    background: var(--vcd-surface);
+    border-color: var(--vcd-border);
+    border-top-color: var(--vcd-primary);
+}
+
+html[data-theme="dark"] th {
+    background: var(--vcd-primary-soft);
+    color: var(--vcd-text);
+}
+
+html[data-theme="dark"] tbody tr:hover {
+    background: var(--vcd-primary-soft);
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-section,
+    .content-section {
+        padding: 35px 18px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-cards .card {
+        min-height: 110px;
+        padding: 20px;
+    }
+
+    .dashboard-section h2,
+    .content-section h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   VCD - SEPARATE PATIENT & VISIT SCROLL BOXES
+   CSS ONLY - NO LOGIC CHANGES
+========================================= */
+
+/* Common panel design */
+#patients,
+#visits {
+    background: var(--vcd-surface);
+    border: 1px solid var(--vcd-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 35px auto;
+    box-shadow: var(--vcd-shadow);
+}
+
+/* Patient records scroll box */
+#patients .table-container {
+    height: 340px;
+    max-height: 340px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--vcd-border);
+    border-radius: 12px;
+    background: var(--vcd-surface);
+}
+
+/* Clinic visit records scroll box */
+#visits .table-container {
+    height: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--vcd-border);
+    border-radius: 12px;
+    background: var(--vcd-surface);
+}
+
+/* Keep table headings visible while scrolling */
+#patients .table-container thead th,
+#visits .table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--vcd-primary-soft);
+    color: var(--vcd-text);
+}
+
+/* Smooth scrolling */
+#patients .table-container,
+#visits .table-container {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vcd-primary) var(--vcd-page);
+}
+
+/* Improve row spacing */
+#patients table td,
+#visits table td {
+    padding: 16px;
+    white-space: nowrap;
+}
+
+/* Dark mode */
+html[data-theme="dark"] #patients,
+html[data-theme="dark"] #visits {
+    background: var(--vcd-surface);
+    border-color: var(--vcd-border);
+}
+
+html[data-theme="dark"] #patients .table-container,
+html[data-theme="dark"] #visits .table-container {
+    background: var(--vcd-surface);
+    border-color: var(--vcd-border);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    #patients,
+    #visits {
+        padding: 15px;
+        margin: 22px 12px;
+    }
+
+    #patients .table-container {
+        height: 300px;
+        max-height: 300px;
+    }
+
+    #visits .table-container {
+        height: 270px;
+        max-height: 270px;
+    }
+}
+
+/* FIX: FORCE INDEPENDENT TABLE SCROLLING */
+
+#patients .table-container {
+    height: 340px !important;
+    max-height: 340px !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    min-height: 0 !important;
+}
+
+#visits .table-container {
+    height: 300px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    min-height: 0 !important;
+}
+
+/* Keep table headers visible */
+#patients .table-container thead th,
+#visits .table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+/* Keep dark mode support */
+html[data-theme="dark"] #patients .table-container,
+html[data-theme="dark"] #visits .table-container {
+    background: var(--vcd-surface);
+    border-color: var(--vcd-border);
+}
+
+/* ==========================================
+   STEP 4 - PATIENT DETAILS REDESIGN
+========================================== */
+
+.patient-details-page {
+    max-width: 1450px;
+    width: 92%;
+    margin: 35px auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    color: var(--vcd-text);
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.page-header-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Patient profile */
+.patient-profile-card {
+    background: var(--vcd-surface);
+    border: 1px solid var(--vcd-border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--vcd-shadow);
+    margin-bottom: 35px;
+}
+
+.profile-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--vcd-border);
+    margin-bottom: 22px;
+}
+
+.profile-header span {
+    color: var(--vcd-muted);
+    font-size: 13px;
+}
+
+.profile-header h2 {
+    color: var(--vcd-primary);
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.info-item {
+    padding: 19px;
+    border: 1px solid var(--vcd-border);
+    border-radius: 12px;
+    background: var(--vcd-page);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.info-item span {
+    font-size: 12px;
+    color: var(--vcd-muted);
+}
+
+.info-item strong {
+    color: var(--vcd-text);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Visit history section */
+.visit-section {
+    background: var(--vcd-surface);
+    border: 1px solid var(--vcd-border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--vcd-shadow);
+    margin-bottom: 30px;
+}
+
+.visit-section > .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.visit-section h2,
+.visit-section h3 {
+    color: var(--vcd-text);
+}
+
+.visit-section .section-header p {
+    color: var(--vcd-muted);
+    margin-top: 7px;
+}
+
+/* Visit form */
+#visitFormSection {
+    background: var(--vcd-page);
+    border: 1px solid var(--vcd-border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 22px 0;
+}
+
+#visitFormSection h3 {
+    margin-bottom: 20px;
+}
+
+#visitForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#visitForm .form-group {
+    margin: 0;
+    min-width: 0;
+}
+
+#visitForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#visitFormMessage {
+    grid-column: 1 / -1;
+}
+
+#visitForm button {
+    min-height: 44px;
+    border-radius: 9px;
+}
+
+/* Empty visit history */
+#visitHistory {
+    border: 1px dashed var(--vcd-border);
+    border-radius: 13px;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--vcd-muted);
+}
+
+/* Dark mode */
+html[data-theme="dark"] .info-item {
+    background: var(--vcd-page);
+}
+
+html[data-theme="dark"] #visitFormSection {
+    background: var(--vcd-page);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .patient-details-page {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .patient-profile-card,
+    .visit-section {
+        padding: 18px;
+    }
+
+    .patient-info-grid,
+    #visitForm {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item.full-width,
+    #visitFormMessage {
+        grid-column: auto;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* ====================================
+   STEP 5 - LOGIN & RECOVERY REDESIGN
+==================================== */
+
+.login-card,
+.recovery-card {
+    width: min(92%, 480px);
+    margin: 55px auto;
+    padding: 35px;
+    border: 1px solid var(--vcd-border);
+    border-radius: 18px;
+    background: var(--vcd-surface);
+    box-shadow: var(--vcd-shadow);
+}
+
+.login-card h1,
+.recovery-card h1,
+.login-card h2,
+.recovery-card h2 {
+    color: var(--vcd-text);
+    margin-bottom: 12px;
+}
+
+.login-card p,
+.recovery-card p {
+    color: var(--vcd-muted);
+    line-height: 1.6;
+}
+
+.login-card form,
+.recovery-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.login-card input,
+.recovery-card input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--vcd-border);
+    background: var(--vcd-input);
+    color: var(--vcd-text);
+}
+
+.login-card input:focus,
+.recovery-card input:focus {
+    outline: none;
+    border-color: var(--vcd-primary);
+    box-shadow: 0 0 0 3px var(--vcd-primary-soft);
+}
+
+.login-card button,
+.recovery-card button {
+    min-height: 45px;
+    border-radius: 9px;
+}
+
+.login-card a,
+.recovery-card a {
+    color: var(--vcd-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-card a:hover,
+.recovery-card a:hover {
+    text-decoration: underline;
+}
+
+#loginMessage,
+#recoveryMessage {
+    margin-top: 14px;
+    color: var(--vcd-muted);
+    overflow-wrap: anywhere;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .login-card,
+    .recovery-card {
+        margin: 28px auto;
+        padding: 23px;
+    }
+}
+
+/* =====================================
+   OCR DIGITIZATION PAGE
+===================================== */
+
+.ocr-page {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+}
+
+.ocr-heading {
+    margin-bottom: 30px;
+}
+
+.ocr-heading h1 {
+    color: var(--vcd-text);
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.ocr-heading > p:last-child {
+    color: var(--vcd-muted);
+    line-height: 1.6;
+}
+
+.ocr-card {
+    background: var(--vcd-surface);
+    border: 1px solid var(--vcd-border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--vcd-shadow);
+}
+
+.ocr-card h2 {
+    color: var(--vcd-text);
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.ocr-card label {
+    display: block;
+    color: var(--vcd-text);
+    font-weight: 600;
+    font-size: 14px;
+    margin: 12px 0 8px;
+}
+
+.ocr-card input,
+.ocr-card select,
+.ocr-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--vcd-border);
+    border-radius: 9px;
+    background: var(--vcd-input);
+    color: var(--vcd-text);
+}
+
+.ocr-card textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ocr-card button {
+    margin-top: 18px;
+}
+
+.ocr-hint {
+    color: var(--vcd-muted);
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.ocr-preview {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px dashed var(--vcd-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.ocr-preview img,
+.ocr-preview canvas {
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+.ocr-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ocr-full-width {
+    grid-column: 1 / -1;
+}
+
+#ocrProgress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    margin-top: 12px;
+    accent-color: var(--vcd-primary);
+}
+
+#ocrStatus,
+#ocrMessage {
+    margin-top: 12px;
+    color: var(--vcd-muted);
+    line-height: 1.5;
+}
+
+#ocrMessage.error {
+    color: #dc2626;
+}
+
+#ocrMessage.success {
+    color: var(--vcd-primary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .ocr-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ocr-full-width {
+        grid-column: auto;
+    }
+
+    .ocr-card {
+        padding: 18px;
+    }
+
+    .ocr-heading h1 {
+        font-size: 25px;
+    }
+}

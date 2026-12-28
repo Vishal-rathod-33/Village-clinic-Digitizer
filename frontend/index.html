@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Village Clinic Digitizer</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            Village Clinic Digitizer
+        </div>
+
+        
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#patients">Patients</a>
+    <a href="#visits">Visits</a>
+    <a href="ocr.html">OCR Digitization</a>
+    <button type="button" id="logoutBtn" class="secondary-btn">
+        Logout
+    </button>
+    <button type="button" class="theme-toggle"
+        data-theme-toggle aria-label="Switch to dark theme">
+    <span data-theme-icon aria-hidden="true">🌙</span>
+    <span data-theme-label>Dark mode</span>
+</button>
+</nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="tagline">
+                    Offline-First Digital OPD System
+                </p>
+
+                <h1>
+                    Village Clinic Digitizer
+                </h1>
+
+                <p>
+                    A simple digital system for managing patient records,
+                    clinic visits and prescriptions even when internet
+                    connectivity is limited.
+                </p>
+
+                <div class="hero-buttons">
+                    <button id="addPatientBtn">
+                        Add Patient
+                    </button>
+
+                    <button id="checkServerBtn" class="secondary-btn">
+                        Check Server
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="dashboard-section">
+
+            <h2>Clinic Dashboard</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Today's Visits</h3>
+                    <p id="todayVisits">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>New Patients</h3>
+                    <p id="newPatients">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Connection</h3>
+                    <p id="connectionStatus">Checking...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Patients -->
+        <section id="patients" class="content-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Patients</h2>
+
+                    <p>
+                        Manage registered patients.
+                    </p>
+                </div>
+
+                <button id="openPatientForm">
+                    + Add Patient
+                </button>
+
+            </div>
+
+
+            <div class="patient-search">
+
+                <input type="text" id="patientSearch" placeholder="Search patient...">
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                No patients found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Patient Form -->
+
+        <section id="patientFormSection" class="form-section hidden">
+
+            <div class="form-container">
+
+                <div class="form-header">
+
+                    <h2 id="patientFormTitle">Add New Patient</h2>
+
+                    <button id="closePatientForm">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <form id="patientForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Full Name
+                            </label>
+
+                            <input type="text" id="name" required minlength="2" maxlength="50"
+                                placeholder="Enter patient name">
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="age">
+                                Age
+                            </label>
+
+                            <input type="number" id="age" min="0" max="120" step="1" required placeholder="Enter age">
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="gender">
+                                Gender
+                            </label>
+
+                            <select id="gender" required>
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone
+                            </label>
+
+                            <input type="tel" id="phone" maxlength="10" inputmode="numeric"
+                                placeholder="10-digit phone number">
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="address">
+                                Address
+                            </label>
+
+                            <textarea id="address" rows="3"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="bloodGroup">
+                                Blood Group
+                            </label>
+
+                            <select id="bloodGroup">
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="emergencyContact">
+                                Emergency Contact
+                            </label>
+
+                            <input type="tel" id="emergencyContact" maxlength="10" inputmode="numeric"
+                                placeholder="10-digit emergency contact">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="button" id="cancelPatientForm" class="secondary-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="patientSubmitBtn">
+                            Save Patient
+                        </button>
+
+                    </div>
+
+                    <p id="formMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Visits -->
+
+<!-- Visits -->
+
+<section id="visits" class="content-section">
+
+    <div class="section-header">
+
+        <div>
+            <h2>Clinic Visits</h2>
+
+            <p>
+                Recent patient visit records.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+          <thead>
+
+    <tr>
+        <th>Patient ID</th>
+        <th>Patient Name</th>
+        <th>Visit Date</th>
+        <th>Diagnosis</th>
+        <th>Action</th>
+    </tr>
+
+</thead>
+
+
+      <tbody id="recentVisitsTableBody">
+
+    <tr>
+
+        <td colspan="5">
+            Loading visits...
+        </td>
+
+    </tr>
+
+</tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            © 2026 Village Clinic Digitizer
+        </p>
+
+        <p>
+            Offline-First Digital OPD System
+        </p>
+
+    </footer>
+<script src="./js/theme-toggle.js"></script>
+<script src="./js/offline-db.js"></script>
+<script src="./js/offline-sync.js"></script>
+<script src="./js/app.js"></script>
+
+</body>
+
+</html>
